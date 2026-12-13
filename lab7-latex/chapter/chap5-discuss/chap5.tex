@@ -1,6 +1,35 @@
 \section{Bàn Luận}
-\noindent$\rightarrow$ \textbf{Nhận xét (Exercise 1--5):}
-\begin{itemize}
-    \item Khai thác các tính chất của DFT như đối xứng liên hợp $X(k) = X^*(N-k)$ (với tín hiệu thực) và dịch tần số $W_N^{-ln}x(n) \leftrightarrow X\big((k-l)_N\big)$ giúp suy ra trực tiếp hệ số phổ mà không cần tính lại toàn bộ tổng DFT.
-    \item Tín hiệu hình sin chứa nguyên số chu kỳ trong $N$ mẫu ($x(n) = \sin(2\pi \cdot 2n/20)$) có phổ DFT tập trung đúng tại hai vạch $k = 2$ và $k = N - 2 = 18$ (thỏa $X(18) = X^*(2)$), không xảy ra hiện tượng rò phổ.
-\end{itemize}
+
+Sau quá trình tính toán lý thuyết và mô phỏng trên Scilab, nhóm rút ra một số nhận xét và đánh giá như sau:
+
+\begin{enumerate}
+    \item \textbf{Về DFT và các tính chất của DFT (Exercise 1--5):}
+    \begin{itemize}
+        \item Tính DFT trực tiếp theo định nghĩa chỉ khả thi với $N$ nhỏ (Exercise 1: $N = 2$, $N = 4$), khi $W_N$ nhận các giá trị đơn giản như $\pm 1$, $\pm j$. Với tín hiệu thực, $X(0)$ luôn là số thực (bằng tổng các mẫu) và các cặp $X(k)$, $X(N-k)$ là liên hợp phức của nhau.
+        \item Khai thác các tính chất của DFT như đối xứng liên hợp $X(k) = X^*(N-k)$ (với tín hiệu thực) và dịch tần số $W_N^{-ln}x(n) \leftrightarrow X\big((k-l)_N\big)$ giúp suy ra trực tiếp hệ số phổ mà không cần tính lại toàn bộ tổng DFT (Exercise 2, 3).
+        \item Tín hiệu hình sin chứa nguyên số chu kỳ trong $N$ mẫu ($x(n) = \sin(2\pi \cdot 2n/20)$) có phổ DFT tập trung đúng tại hai vạch $k = 2$ và $k = N - 2 = 18$ (thỏa $X(18) = X^*(2)$), không xảy ra hiện tượng rò phổ (Exercise 5).
+    \end{itemize}
+
+    \item \textbf{Về chập vòng và tính chất chập vòng (Exercise 4, 6):}
+    \begin{itemize}
+        \item Chập vòng tính bằng tay (ma trận vòng, Exercise 4), chập vòng tính trực tiếp theo định nghĩa và chập vòng tính qua FFT (Exercise 6) cho cùng kết quả $y = [0,\ 1,\ 0,\ 0]$; với dữ liệu ngẫu nhiên, sai lệch giữa hai cách cài đặt chỉ cỡ $10^{-16}$ (sai số làm tròn), xác nhận $x \circledast_N h \leftrightarrow X(k)H(k)$.
+        \item Khi cài đặt chập vòng trực tiếp cần chỉ số vòng không âm: \texttt{modulo} của Scilab giữ dấu của số bị chia nên phải dùng \texttt{pmodulo}.
+        \item Chập vòng $N$ điểm khác chập tuyến tính (có $L+M-1$ mẫu) vì chỉ số được lấy theo $\bmod N$; hai phép chỉ trùng nhau khi $N \ge L+M-1$.
+    \end{itemize}
+
+    \item \textbf{Về chập tuyến tính bằng FFT (Exercise 7, 8):}
+    \begin{itemize}
+        \item Kỹ thuật zero-padding đến $N \ge L+M-1$ cho kết quả chập tuyến tính chính xác, trùng với \texttt{conv} ở cả hai bộ dữ liệu thử.
+        \item Nếu chọn $N < L+M-1$ (Method 2 của Exercise 8, $N = 246 < 251$) sẽ xảy ra aliasing theo thời gian: $5$ mẫu cuối bị gập vào $5$ mẫu đầu, làm sai $5$ mẫu $n = 0, \dots, 4$ và thiếu mất $5$ mẫu của kết quả. Sai sót này khó thấy trên đồ thị vì chỉ ảnh hưởng vài mẫu, nên cần kiểm tra bằng số liệu (so sánh với \texttt{conv} hoặc kiểm tra điều kiện $N \ge L+M-1$).
+        \item Trong các phương pháp đúng, hiệu quả phụ thuộc vào độ dài $N$ chứ không chỉ vào việc có dùng FFT hay không: $N = 256 = 2^8$ chỉ tốn khoảng $13\,300$ phép nhân thực, còn $N = 251$ (số nguyên tố) tốn khoảng $757\,000$ nếu tính DFT theo định nghĩa. Vì vậy trong thực tế luôn đệm số $0$ đến lũy thừa của $2$ gần nhất.
+        \item Với dãy ngắn (126 mẫu) chập trực tiếp có số phép nhân tương đương FFT và chạy nhanh hơn do ít chi phí phụ; lợi thế của FFT chỉ thể hiện rõ khi độ dài tín hiệu lớn, vì $O(N\log_2 N)$ tăng chậm hơn nhiều so với $O(L \cdot M)$.
+    \end{itemize}
+
+    \item \textbf{Đánh giá công cụ Scilab:}
+    \begin{itemize}
+        \item Các hàm \texttt{fft}, \texttt{ifft}, \texttt{conv} giúp cài đặt các phương pháp tính chập chỉ trong vài dòng lệnh, thuận tiện cho việc đối chiếu kết quả.
+        \item Cần lưu ý \texttt{ifft} của dãy thực có thể trả về số phức với phần ảo $\sim 10^{-17}$ do sai số làm tròn, nên dùng \texttt{real} để lấy kết quả thực; ngoài ra cú pháp chú thích của Scilab là \texttt{//} chứ không phải \texttt{\%} như Matlab.
+    \end{itemize}
+\end{enumerate}
+
+Nhìn chung, nhóm đã hoàn thành các bài tập thực hành của Lab 7 và các bài tập Scilab làm thêm (Exercise 6, 7, 8), đồng thời hiểu rõ hơn mối liên hệ giữa chập vòng, chập tuyến tính và DFT, cũng như vai trò của độ dài DFT đối với tính đúng đắn và hiệu quả của việc tính chập bằng FFT. Hướng phát triển tiếp theo là các phương pháp chập cho tín hiệu dài như overlap-add và overlap-save, và thiết kế bộ lọc số.

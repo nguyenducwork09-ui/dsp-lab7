@@ -1,10 +1,23 @@
 \section{Giới Thiệu}
-Lab 7 sử dụng biến đổi Fourier rời rạc (DFT), các tính chất của DFT và tích chập vòng để phân tích tín hiệu rời rạc chiều dài hữu hạn. Báo cáo gồm:
+
+Ở Lab 6, ta phân tích tín hiệu rời rạc bằng biến đổi Fourier thời gian rời rạc (DTFT). Tuy nhiên $X(\omega)$ là hàm \emph{liên tục} theo $\omega$ nên máy tính không thể lưu trữ hay tính toán trực tiếp. Biến đổi Fourier rời rạc (Discrete Fourier Transform - DFT) giải quyết vấn đề này: với tín hiệu hữu hạn gồm $N$ mẫu, DFT chỉ lấy $N$ mẫu cách đều của phổ $X(\omega)$ trên đường tròn đơn vị, tại $\omega_k = 2\pi k/N$. Nhờ đó cả tín hiệu và phổ đều là các dãy hữu hạn, phù hợp với việc xử lý số.
+
+Một số đặc điểm quan trọng của DFT:
+\begin{enumerate}
+    \item DFT ngầm coi tín hiệu là \textbf{tuần hoàn} với chu kỳ $N$, do đó phép dịch và phép chập trong miền DFT đều là phép dịch \emph{vòng} và chập \emph{vòng} (circular).
+    \item Tính chất chập vòng: chập vòng trong miền thời gian tương ứng với phép nhân từng điểm trong miền tần số, $x(n) \circledast_N h(n) \leftrightarrow X(k)H(k)$.
+    \item Chập vòng và chập tuyến tính là hai phép khác nhau. Chỉ khi chèn thêm số $0$ (zero-padding) để độ dài DFT đủ lớn thì dùng DFT mới tính được chập tuyến tính của hai tín hiệu hữu hạn.
+    \item Thuật toán biến đổi Fourier nhanh (Fast Fourier Transform - FFT) tính DFT với độ phức tạp $O(N\log_2 N)$ thay vì $O(N^2)$ của định nghĩa, nên việc tính chập qua FFT thường nhanh hơn chập trực tiếp khi tín hiệu dài.
+\end{enumerate}
+
+Lab 7 sử dụng DFT, các tính chất của DFT và tích chập vòng để phân tích tín hiệu rời rạc chiều dài hữu hạn. Báo cáo gồm:
 
 \begin{itemize}
     \item \textbf{Exercise 1--3:} tính trực tiếp DFT; dùng tính chất đối xứng liên hợp và dịch tần số để tìm hệ số DFT.
     \item \textbf{Exercise 4--5:} tính tích chập vòng của hai chuỗi 4 điểm; vẽ tín hiệu hình sin rời rạc và tìm phổ DFT.
-    \item \textbf{Exercise 6--8:} thực hành tính tích chập vòng và tích chập tuyến tính bằng FFT trên Scilab.
+    \item \textbf{Exercise 6--8:} sử dụng Scilab (hàm \texttt{fft}, \texttt{ifft}, \texttt{conv}) để kiểm chứng tính chất chập vòng, cài đặt chập tuyến tính bằng FFT và so sánh hiệu quả của các phương pháp tính chập.
 \end{itemize}
 
-\noindent Công cụ: Scilab, \LaTeX{} cho báo cáo.
+\noindent Công cụ: Scilab, \LaTeX{} cho báo cáo. Mã nguồn Scilab được đặt trong thư mục \texttt{scilab/}.
+
+\noindent Repository: \url{https://github.com/nguyenducwork09-ui/dsp-lab7}.

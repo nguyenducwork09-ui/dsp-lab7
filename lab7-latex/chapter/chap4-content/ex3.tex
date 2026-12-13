@@ -1,6 +1,10 @@
-\subsection{Exercise 3}
-Cho tín hiệu $N = 5$ điểm $x(n)$ có $X(k) = [5, 6, 1, 2, 9]$ ($0 \le k \le 4$) và $g(n) = W_5^{-2n}x(n)$ ($0 \le n \le 4$).
+\subsection{Exercise 3: Điều chế trong miền thời gian}
 
+\begin{dethi}
+DFT của tín hiệu $5$ điểm $x(n)$, $0 \le n \le 4$ là $X(k) = [5,\ 6,\ 1,\ 2,\ 9]$, $0 \le k \le 4$. Tín hiệu mới được định nghĩa bởi $g(n) = W_5^{-2n}x(n)$, $0 \le n \le 4$. Tìm các hệ số DFT $G(k)$ của $g(n)$, $0 \le k \le 4$.
+\end{dethi}
+
+\subsubsection*{Lời giải}
 Theo định nghĩa DFT (tính chất dịch tần số):
 \[
 G(k) = \sum_{n=0}^{4} W_5^{-2n}x(n)\,W_5^{kn} = \sum_{n=0}^{4} x(n)\,W_5^{(k-2)n} = X\big((k-2)_5\big), \quad 0 \le k \le 4

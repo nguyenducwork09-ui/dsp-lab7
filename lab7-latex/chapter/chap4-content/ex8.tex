@@ -1,0 +1,81 @@
+\newpage
+\subsection{Exercise 8: So sánh bốn phương pháp tính chập tuyến tính}
+
+\begin{dethi}
+Đoạn mã Scilab sau cho bốn phương pháp tính chập tuyến tính của $x(n)$ và $g(n)$. Hãy xác định phương pháp nào sai. Trong các phương pháp còn lại, phương pháp nào cần nhiều phép cộng và nhân nhất (kém hiệu quả nhất), phương pháp nào cần ít nhất (hiệu quả nhất)? Giải thích.
+\end{dethi}
+
+\textit{Đoạn mã của đề bài} (viết theo cú pháp Matlab; trong Scilab, chú thích dùng \texttt{//} thay cho \texttt{\%}):
+\begin{lstlisting}
+x = rand(1,126);  g = rand(1,126);
+// METHOD 1
+y = conv(x,g);
+// METHOD 2
+X = fft([x zeros(1,120)]);  G = fft([g zeros(1,120)]);  Y = X.*G;  y = ifft(Y);
+// METHOD 3
+X = fft([x zeros(1,125)]);  G = fft([g zeros(1,125)]);  Y = X.*G;  y = ifft(Y);
+// METHOD 4
+X = fft([x zeros(1,130)]);  G = fft([g zeros(1,130)]);  Y = X.*G;  y = ifft(Y);
+\end{lstlisting}
+
+\subsubsection*{Phân tích lý thuyết}
+
+\textbf{Bước 1: Độ dài đúng của kết quả.} Cả $x$ và $g$ đều có $126$ mẫu nên chập tuyến tính có $126 + 126 - 1 = 251$ mẫu. Phương pháp dùng DFT chỉ đúng khi độ dài DFT $N \ge 251$.
+
+\textbf{Bước 2: Xét từng phương pháp.}
+\begin{itemize}
+    \item \textbf{Method 1:} \texttt{conv} tính chập tuyến tính trực tiếp, \textbf{đúng}.
+    \item \textbf{Method 2:} $N = 126 + 120 = 246 < 251$, \textbf{sai}. Chập vòng $246$ điểm gập $5$ mẫu cuối $y(246), \dots, y(250)$ của chập tuyến tính vào các mẫu $n = 0, \dots, 4$:
+    $$y_{246}(n) = y_{\mathrm{lin}}(n) + y_{\mathrm{lin}}(n + 246), \qquad 0 \le n \le 4$$
+    Các mẫu $n = 5, \dots, 245$ vẫn đúng, kết quả cũng chỉ còn $246$ mẫu, thiếu $5$ mẫu.
+    \item \textbf{Method 3:} $N = 126 + 125 = 251$, \textbf{đúng} (vừa đủ, $N = L + M - 1$).
+    \item \textbf{Method 4:} $N = 126 + 130 = 256 \ge 251$, \textbf{đúng}. Kết quả có $256$ mẫu, trong đó $5$ mẫu cuối bằng $0$ (chỉ cần bỏ đi).
+\end{itemize}
+
+\textbf{Bước 3: So sánh số phép nhân của các phương pháp đúng.} Mỗi phương pháp FFT cần $3$ biến đổi (\texttt{fft} cho $x$, cho $g$ và \texttt{ifft}) cộng $N$ phép nhân phức từng điểm $X \cdot G$; mỗi phép nhân phức tính bằng $4$ phép nhân thực.
+\begin{itemize}
+    \item \textbf{Method 1:} $126 \times 126 = 15\,876$ phép nhân thực.
+    \item \textbf{Method 3:} $N = 251$ là \textbf{số nguyên tố} nên không chia nhỏ DFT được bằng radix-2. Nếu tính DFT theo định nghĩa, mỗi biến đổi tốn $251^2$ phép nhân phức, cả ba biến đổi và phép nhân từng điểm tốn
+    $$4\,(3 \times 251^2 + 251) = 757\,016 \text{ phép nhân thực.}$$
+    \item \textbf{Method 4:} $N = 256 = 2^8$ nên dùng được FFT radix-2, mỗi biến đổi tốn $\dfrac{N}{2}\log_2 N = 128 \times 8 = 1024$ phép nhân phức, tổng cộng
+    $$4\,(3 \times 1024 + 256) = 13\,312 \text{ phép nhân thực.}$$
+\end{itemize}
+
+\subsubsection*{Mã nguồn Scilab}
+
+Chương trình chạy cả bốn phương pháp trên cùng một cặp tín hiệu, lấy Method 1 làm chuẩn để tính sai lệch của từng phương pháp, in ra số phép nhân ước lượng và vẽ chồng kết quả để quan sát.
+
+\lstinputlisting{../scilab/ex8.sci}
+
+\subsubsection*{Kết quả}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{capture/ex8_img.png}
+    \caption{Exercise 8: kết quả của Method 1 (nét đen) vẽ chồng với Method 2, 3, 4 (nét đứt).}
+    \label{fig:ex8}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|p{3.6cm}|p{3.4cm}|p{2.2cm}|}
+\hline
+\textbf{Method} & $N$ & \textbf{Số mẫu $y$} & \textbf{Sai lệch so với Method 1} & \textbf{Kết luận} & \textbf{Số phép nhân thực} \\ \hline
+1 & -- & $251$ & -- & Đúng & $15\,876$ \\ \hline
+2 & $246$ & $246$ & Lớn ở $n = 0..4$, $\sim 10^{-14}$ ở $n \ge 5$ & \textbf{Sai} & -- \\ \hline
+3 & $251$ & $251$ & $\sim 10^{-14}$ & Đúng, \textbf{kém hiệu quả nhất} & $\approx 757\,016$ \\ \hline
+4 & $256$ & $256$ & $\sim 10^{-14}$, $5$ mẫu cuối $\approx 0$ & Đúng, \textbf{hiệu quả nhất} & $\approx 13\,312$ \\ \hline
+\end{tabular}
+\caption{Tổng hợp kết quả Exercise 8}
+\label{tab:ex8}
+\end{table}
+
+\subsubsection*{Nhận xét}
+\begin{itemize}
+    \item \textbf{Method 2 sai} do aliasing theo thời gian: $246 < 251$ nên $5$ mẫu cuối bị cộng chồng vào $5$ mẫu đầu. Khi chạy chương trình, sai lệch của Method 2 tại $n = 0, \dots, 4$ đúng bằng $y_{\mathrm{lin}}(246), \dots, y_{\mathrm{lin}}(250)$ của Method 1, còn các mẫu $n = 5, \dots, 245$ vẫn trùng. Vì sai lệch chỉ ở $5$ mẫu trên tổng số $251$ mẫu và các mẫu đầu/cuối có giá trị nhỏ nên đường đỏ vẽ chồng ở Hình \ref{fig:ex8} (trên) nhìn gần như trùng với đường đen; sai lệch này chỉ thấy rõ khi in số liệu.
+    \item \textbf{Method 3 và Method 4 đúng} vì $N \ge 251$. Ở Method 4, $5$ mẫu cuối ($n = 251, \dots, 255$) bằng $0$ nên đồ thị (Hình \ref{fig:ex8}, dưới) kéo dài đến $255$ nhưng phần $n \ge 251$ nằm trên trục hoành.
+    \item \textbf{Method 3 kém hiệu quả nhất, Method 4 hiệu quả nhất:} dù Method 4 chỉ chèn thêm $5$ số $0$ so với Method 3, độ dài $256 = 2^8$ cho phép dùng FFT radix-2 với độ phức tạp $O(N\log_2 N)$, trong khi $251$ là số nguyên tố nên phải dùng độ phức tạp cỡ $O(N^2)$ (theo định nghĩa). Số phép nhân giảm từ $\approx 757\,000$ xuống $\approx 13\,300$, khoảng $57$ lần.
+    \item \textbf{Method 1 so với Method 4:} với $126 \times 126$ mẫu, hai phương pháp có số phép nhân gần nhau ($15\,876$ so với $13\,312$). Khi tín hiệu dài hơn (hàng nghìn mẫu), $L \cdot M$ tăng theo bình phương trong khi $N\log_2 N$ tăng chậm hơn nhiều nên phương pháp FFT sẽ có lợi hơn hẳn.
+    \item \textbf{Lưu ý về thời gian chạy thực tế:} chương trình có đo thời gian bằng \texttt{tic}/\texttt{toc}. Trong thực tế, với dãy ngắn như thế này, \texttt{conv} thường chạy nhanh nhất vì là hàm dựng sẵn, còn các phương pháp FFT tốn thêm chi phí gọi hàm và xử lý số phức. Ngoài ra, thư viện FFT của Scilab dùng thuật toán riêng cho $N$ nguyên tố nên Method 3 chậm hơn Method 4 nhưng không tới mức $50$ lần như ước lượng theo định nghĩa. Câu hỏi của đề tính theo số phép nhân và cộng, nên kết luận về hiệu quả ở trên vẫn đúng.
+\end{itemize}

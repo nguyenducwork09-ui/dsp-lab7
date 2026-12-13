@@ -1,7 +1,12 @@
 \section{Mục Tiêu}
-\begin{itemize}
-    \item Tính trực tiếp biến đổi Fourier rời rạc (DFT) của chuỗi chiều dài hữu hạn.
-    \item Vận dụng tính chất đối xứng liên hợp và dịch tần số của DFT để xác định $X(k)$.
-    \item Tính tích chập vòng của hai tín hiệu rời rạc cùng chiều dài $N$.
-    \item Sử dụng Scilab để tính FFT và biểu diễn tín hiệu.
+
+Sau khi hoàn thành đợt thực hành này, nhóm hướng đến việc đạt được các mục tiêu sau:
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Tính trực tiếp DFT của tín hiệu chiều dài hữu hạn bằng tay từ định nghĩa.
+    \item Vận dụng các tính chất của DFT (đối xứng liên hợp của tín hiệu thực, dịch vòng và dịch tần số/điều chế, chập vòng) để xác định $X(k)$ và giải các bài toán suy ngược.
+    \item Tính tích chập vòng của hai tín hiệu rời rạc cùng chiều dài $N$; phân biệt chập vòng với chập tuyến tính và nêu được điều kiện để chập vòng bằng chập tuyến tính ($N \ge L + M - 1$).
+    \item Sử dụng Scilab (\texttt{fft}, \texttt{ifft}, \texttt{conv}) để cài đặt chập vòng bằng hai cách (trực tiếp và qua DFT) và kiểm chứng tính chất chập vòng của DFT.
+    \item Cài đặt hàm tính chập tuyến tính bằng FFT với kỹ thuật zero-padding và đối chiếu với hàm \texttt{conv}.
+    \item Nhận biết sai sót do aliasing theo thời gian khi độ dài DFT chọn không đủ lớn, và so sánh số phép nhân của chập trực tiếp, DFT có $N$ nguyên tố và FFT có $N$ là lũy thừa của $2$.
 \end{itemize}

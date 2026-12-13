@@ -1,8 +1,18 @@
-\subsection{Exercise 1}
-Tính trực tiếp DFT của các tín hiệu sau:
+\subsection{Exercise 1: Tính DFT bằng tay}
+
+\begin{dethi}
+Tính DFT của các tín hiệu sau bằng tay:
+\begin{enumerate}
+    \item[a.] Tín hiệu $2$ điểm $x = [20,\ 5]$.
+    \item[b.] Tín hiệu $4$ điểm $x = [3,\ 2,\ 5,\ 1]$.
+\end{enumerate}
+\end{dethi}
+
+\subsubsection*{Lời giải}
+Tính trực tiếp DFT theo định nghĩa:
 
 \begin{enumerate}
-    \item Tín hiệu $N = 2$ điểm: $x(n) = [20, 5]$, với $W_2 = e^{-j\pi} = -1$:
+    \item[a.] Tín hiệu $N = 2$ điểm: $x(n) = [20, 5]$, với $W_2 = e^{-j\pi} = -1$:
     \[
     X(k) = \sum_{n=0}^{1} x(n)(-1)^{kn} = 20 + 5(-1)^k, \quad k = 0, 1
     \]
@@ -10,7 +20,7 @@ Tính trực tiếp DFT của các tín hiệu sau:
     \Rightarrow X(0) = 20 + 5 = 25, \qquad X(1) = 20 - 5 = 15 \;\Rightarrow\; X(k) = [25, 15]
     \]
 
-    \item Tín hiệu $N = 4$ điểm: $x(n) = [3, 2, 5, 1]$, với $W_4 = e^{-j\pi/2} = -j$:
+    \item[b.] Tín hiệu $N = 4$ điểm: $x(n) = [3, 2, 5, 1]$, với $W_4 = e^{-j\pi/2} = -j$:
     \[
     X(k) = \sum_{n=0}^{3} x(n)(-j)^{kn} = 3 + 2(-j)^k + 5(-1)^k + (-j)^{3k}, \quad 0 \le k \le 3
     \]

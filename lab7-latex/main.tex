@@ -36,17 +36,59 @@
 \usetikzlibrary{arrows.meta, positioning, calc}
 \usepackage{hyperref}         % Chèn liên kết
 \hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue}
+\usepackage{booktabs}         % Bảng số liệu đẹp
+\usepackage{caption}          % Tùy chỉnh nhãn chú thích hình/bảng
+\usepackage[most]{tcolorbox}  % Hộp đề bài dạng khung màu
+\usepackage{enumitem}         % Tùy chỉnh danh sách liệt kê
+\graphicspath{{./}{capture/}} % Đường dẫn mặc định tìm hình ảnh
 
-% Style mã nguồn Scilab (dùng: \begin{lstlisting} ... \end{lstlisting})
-\lstdefinestyle{scilab}{
-    language=Matlab,
+% Đổi nhãn "Figure"/"Table" sang tiếng Việt "Hình"/"Bảng"
+\addto\captionsvietnamese{\renewcommand{\figurename}{Hình}\renewcommand{\tablename}{Bảng}}
+\captionsetup{position=bottom} % Chú thích hình và bảng luôn nằm bên dưới
+
+% ---- Hộp "Đề bài" dạng khung xám (tiêu đề đậm, nội dung nền trắng) ----
+\newtcolorbox{dethi}[1][Đề bài]{
+    enhanced,
+    colback=white,
+    colframe=gray!55,
+    colbacktitle=gray!65,
+    coltitle=white,
+    fonttitle=\bfseries,
+    title={#1},
+    boxrule=0.5pt,
+    arc=1.5pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    breakable
+}
+
+% ---- Định dạng khối mã nguồn Scilab (tô màu cú pháp, số dòng) ----
+% Mã nguồn được lấy từ thư mục ../scilab/ (dùng: \lstinputlisting{../scilab/exN.sci})
+\definecolor{scilabbg}{rgb}{0.97,0.97,0.97}
+\definecolor{scilabkw}{rgb}{0.00,0.00,0.65}
+\definecolor{scilabcm}{rgb}{0.00,0.45,0.00}
+\definecolor{scilabstr}{rgb}{0.55,0.00,0.45}
+\lstdefinelanguage{Scilab}{
+    morekeywords={function,endfunction,for,while,if,then,else,elseif,end,break,return,clc,clear,close,scf},
+    sensitive=true,
     morecomment=[l]{//},
+    morestring=[b]"
+}
+\lstdefinestyle{scilab}{
+    language=Scilab,
+    backgroundcolor=\color{scilabbg},
     basicstyle=\ttfamily\small,
-    keywordstyle=\color{blue},
-    commentstyle=\color{gray},
-    stringstyle=\color{red!60!black},
-    numbers=left, numberstyle=\tiny, numbersep=6pt,
-    frame=single, breaklines=true, columns=fullflexible
+    keywordstyle=\color{scilabkw}\bfseries,
+    commentstyle=\color{scilabcm}\itshape,
+    stringstyle=\color{scilabstr},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=6pt,
+    frame=single,
+    rulecolor=\color{gray!60},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=2,
+    columns=flexible
 }
 \lstset{style=scilab}
 

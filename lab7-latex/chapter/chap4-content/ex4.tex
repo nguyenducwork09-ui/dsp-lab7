@@ -1,10 +1,12 @@
-\subsection{Exercise 4}
-Tính tích chập vòng $N = 4$ điểm $y(n) = g(n) \circledast_4 h(n)$ với:
-\[
-g(n) = [1, 2, 1, -1], \qquad h(n) = \left[0, \frac{1}{3}, -\frac{1}{3}, \frac{1}{3}\right]
-\]
+\subsection{Exercise 4: Chập vòng tính bằng tay}
 
-Biểu diễn $y(n) = \sum_{m=0}^{3} h(m)\,g\big((n-m)_4\big)$ dưới dạng ma trận vòng:
+\begin{dethi}
+Tính bằng tay chập vòng của hai tín hiệu $4$ điểm
+$$g = [1,\ 2,\ 1,\ -1], \qquad h = [0,\ 1/3,\ -1/3,\ 1/3].$$
+\end{dethi}
+
+\subsubsection*{Lời giải}
+Tính tích chập vòng $N = 4$ điểm $y(n) = g(n) \circledast_4 h(n)$. Biểu diễn $y(n) = \sum_{m=0}^{3} h(m)\,g\big((n-m)_4\big)$ dưới dạng ma trận vòng:
 \[
 \begin{bmatrix} y(0) \\ y(1) \\ y(2) \\ y(3) \end{bmatrix}
 =
@@ -29,3 +31,4 @@ Biểu diễn $y(n) = \sum_{m=0}^{3} h(m)\,g\big((n-m)_4\big)$ dưới dạng ma
 \[
 \Rightarrow y(n) = [0, 1, 0, 0]
 \]
+Kết quả này được kiểm chứng lại bằng Scilab ở Exercise 6 (Test 1).

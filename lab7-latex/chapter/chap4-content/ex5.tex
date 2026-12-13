@@ -1,10 +1,20 @@
-\subsection{Exercise 5}
+\subsection{Exercise 5: DFT của tín hiệu sin}
+
+\begin{dethi}
+Tín hiệu $20$ điểm cho bởi $x(n) = \sin\!\big[\dfrac{2\pi\,2\,n}{N}\big]$, $0 \le n \le N-1$, với $N = 20$.
+\begin{enumerate}
+    \item[(a)] Vẽ phác tín hiệu với $0 \le n \le 19$.
+    \item[(b)] Tìm các hệ số DFT $X(k)$, $0 \le k \le 19$. Trình bày cách suy ra kết quả.
+\end{enumerate}
+\end{dethi}
+
+\subsubsection*{Lời giải}
 Cho tín hiệu $N = 20$ điểm:
 \[
 x(n) = \sin\left(\frac{2\pi \cdot 2n}{N}\right) = \sin\left(\frac{\pi}{5}n\right), \quad 0 \le n \le 19
 \]
 
-\begin{enumerate}
+\begin{enumerate}[label=(\alph*)]
     \item Đồ thị phác thảo $x(n)$ trên đoạn $0 \le n \le 19$ (gồm đúng 2 chu kỳ, $N_0 = 10$ mẫu/chu kỳ):
     \begin{figure}[H]
     \centering

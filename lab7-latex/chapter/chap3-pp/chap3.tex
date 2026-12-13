@@ -1,12 +1,26 @@
 \section{Phương Pháp}
 
+Báo cáo được thực hiện theo trình tự kết hợp giữa phân tích lý thuyết và mô phỏng thực nghiệm trên máy tính, cụ thể như sau:
+
+\begin{itemize}[leftmargin=1.2cm]
+    \item Đọc và phân tích đề bài để xác định đại lượng cần tính (DFT, chập vòng, chập tuyến tính, số phép tính,...) và độ dài DFT cần dùng.
+    \item Tính toán giải tích bằng tay từ định nghĩa và các tính chất của DFT đối với các bài tập tính tay (Exercise 1--5).
+    \item Cài đặt trên Scilab các hàm chập (trực tiếp, qua DFT, chập tuyến tính bằng FFT) và chạy trên cả dữ liệu đơn giản có đáp án tính tay lẫn dữ liệu ngẫu nhiên (Exercise 6--8).
+    \item Tự kiểm tra bằng chương trình: so sánh kết quả giữa các phương pháp và in ra sai lệch lớn nhất, kỳ vọng cỡ sai số làm tròn của số thực ($\sim 10^{-16}$).
+    \item Đối chiếu đồ thị thu được với kết quả lý thuyết, đếm số phép nhân của từng phương pháp rồi nhận xét.
+\end{itemize}
+
+Các công thức cốt lõi được sử dụng xuyên suốt báo cáo:
+
 \subsection{Biến đổi Fourier rời rạc (DFT và IDFT)}
 Với tín hiệu $x(n)$ chiều dài $N$ ($0 \le n \le N-1$) và $W_N = e^{-j2\pi/N}$:
 \[
 X(k) = \sum_{n=0}^{N-1} x(n)\,W_N^{kn}, \quad 0 \le k \le N-1; \qquad
 x(n) = \frac{1}{N}\sum_{k=0}^{N-1} X(k)\,W_N^{-kn}, \quad 0 \le n \le N-1
 \]
-Tính trực giao của $W_N$:
+$X(k)$ chính là mẫu của DTFT tại $\omega_k = 2\pi k/N$, và cả $x(n)$ lẫn $X(k)$ đều được hiểu là tuần hoàn với chu kỳ $N$.
+
+\noindent Tính trực giao của $W_N$:
 \[
 \sum_{n=0}^{N-1} W_N^{mn} = \begin{cases} N, & m \equiv 0 \pmod{N} \\ 0, & m \not\equiv 0 \pmod{N} \end{cases}
 \]
@@ -30,3 +44,17 @@ $g(n) \circledast_N h(n)$ & $G(k)H(k)$ \\
 \[
 y(n) = g(n) \circledast_N h(n) = \sum_{m=0}^{N-1} g(m)\,h\big((n-m)_N\big) = \sum_{m=0}^{N-1} h(m)\,g\big((n-m)_N\big), \quad 0 \le n \le N-1
 \]
+Theo tính chất chập vòng: $y(n) \leftrightarrow Y(k) = G(k)H(k)$.
+
+\subsection{Chập tuyến tính và điều kiện dùng DFT}
+Nếu $x(n)$ có $L$ mẫu và $h(n)$ có $M$ mẫu thì $y_{\mathrm{lin}}(n) = x(n) * h(n)$ có $L+M-1$ mẫu. Chập vòng $N$ điểm là chập tuyến tính được \emph{gập} theo chu kỳ $N$:
+$$y_N(n) = \sum_{r=-\infty}^{\infty} y_{\mathrm{lin}}(n + rN), \qquad 0 \le n \le N-1$$
+Vì vậy chỉ cần chèn $0$ cho cả hai dãy đến độ dài $N \ge L+M-1$ thì các bản sao không chồng lên nhau và $y_N(n) = y_{\mathrm{lin}}(n)$. Nếu $N < L+M-1$, các mẫu cuối của $y_{\mathrm{lin}}$ bị cộng chồng vào các mẫu đầu (aliasing theo thời gian).
+
+\subsection{Độ phức tạp tính toán (số phép nhân)}
+\begin{itemize}
+    \item Chập trực tiếp: $L \cdot M$ phép nhân thực.
+    \item DFT $N$ điểm tính theo định nghĩa: $N^2$ phép nhân phức. Với $N$ là số nguyên tố không thể chia nhỏ thành các DFT ngắn bằng radix-2.
+    \item FFT radix-2 ($N = 2^v$): $\dfrac{N}{2}\log_2 N$ phép nhân phức.
+    \item Tính chập bằng DFT cần $3$ lần biến đổi ($2$ thuận, $1$ ngược) cộng $N$ phép nhân từng điểm; $1$ phép nhân phức tương đương $4$ phép nhân thực.
+\end{itemize}

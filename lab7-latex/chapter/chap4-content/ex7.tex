@@ -1,0 +1,56 @@
+\newpage
+\subsection{Exercise 7: Chập tuyến tính bằng FFT}
+
+\begin{dethi}
+Viết một hàm Scilab dùng DFT (FFT) để tính chập tuyến tính của hai dãy không nhất thiết cùng độ dài (dùng zero-padding). Kiểm tra hàm hoạt động đúng bằng cách so sánh kết quả với lệnh \texttt{conv} của Scilab.
+\end{dethi}
+
+\subsubsection*{Phân tích lý thuyết}
+
+Gọi $x$ có $L$ mẫu và $h$ có $M$ mẫu. Chập tuyến tính $y = x * h$ có $L + M - 1$ mẫu. Như đã trình bày ở phần phương pháp, chập vòng $N$ điểm là chập tuyến tính gập theo chu kỳ $N$, nên nếu $N \ge L + M - 1$ thì chập vòng trùng với chập tuyến tính. Thuật toán gồm các bước:
+\begin{enumerate}
+    \item Tính $N_y = L + M - 1$ và chọn $N = 2^{\lceil \log_2 N_y \rceil}$ (lũy thừa của $2$ nhỏ nhất không nhỏ hơn $N_y$) để FFT chạy hiệu quả nhất.
+    \item Chèn $N - L$ số $0$ vào cuối $x$ và $N - M$ số $0$ vào cuối $h$, rồi tính $X = \mathrm{FFT}\{x\}$, $H = \mathrm{FFT}\{h\}$.
+    \item Nhân từng điểm $Y = X \cdot H$ và tính $y = \mathrm{IFFT}\{Y\}$.
+    \item Chỉ giữ $N_y$ mẫu đầu của $y$, các mẫu còn lại bằng $0$ do đã chèn thừa.
+\end{enumerate}
+
+\textbf{Dữ liệu kiểm tra:}
+\begin{itemize}
+    \item \textbf{Test 1:} $x = [1,\ 2,\ 3]$ ($L = 3$), $h = [1,\ -1,\ 2,\ 4,\ 0{,}5]$ ($M = 5$). Khi đó $N_y = 7$ và $N = 8$. Tính tay theo định nghĩa chập tuyến tính được $y = [1,\ 1,\ 3,\ 5,\ 14{,}5,\ 13,\ 1{,}5]$.
+    \item \textbf{Test 2:} hai dãy ngẫu nhiên có độ dài khác nhau, $L = 50$ và $M = 23$ (nên $N_y = 72$, $N = 128$).
+\end{itemize}
+
+\subsubsection*{Mã nguồn Scilab}
+
+\lstinputlisting{../scilab/ex7.sci}
+
+\subsubsection*{Kết quả}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{capture/ex7_img.png}
+    \caption{Exercise 7: chập tuyến tính của hai dãy ngẫu nhiên ($L = 50$, $M = 23$) tính bằng \texttt{lconv\_fft} (trên) và bằng \texttt{conv} (dưới).}
+    \label{fig:ex7}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{3.8cm}|p{8cm}|p{3.4cm}|}
+\hline
+\textbf{Phép thử} & \textbf{Kết quả} & \textbf{Sai lệch lớn nhất} \\ \hline
+Test 1 ($L = 3$, $M = 5$) & Cả hai: $[1,\ 1,\ 3,\ 5,\ 14{,}5,\ 13,\ 1{,}5]$, trùng tính tay & $\sim 10^{-15}$ \\ \hline
+Test 2 ($L = 50$, $M = 23$) & Độ dài $72 = 50 + 23 - 1$, hai đồ thị trùng nhau (Hình \ref{fig:ex7}) & $\sim 10^{-15}$ \\ \hline
+\end{tabular}
+\caption{Đối chiếu kết quả của \texttt{lconv\_fft} và \texttt{conv}}
+\label{tab:ex7}
+\end{table}
+
+\subsubsection*{Nhận xét}
+\begin{itemize}
+    \item Hàm \texttt{lconv\_fft} cho kết quả trùng với \texttt{conv} (sai lệch $\sim 10^{-15}$, cỡ sai số làm tròn), đúng cả với dãy ngắn có đáp án tính tay lẫn dãy dài ngẫu nhiên có độ dài khác nhau.
+    \item Hai đồ thị ở Hình \ref{fig:ex7} có độ dài $72$ mẫu (từ $n = 0$ đến $n = 71$), đúng bằng $L + M - 1$. Đồ thị có dạng gò gần giống hình thang: mỗi mẫu của $y$ là tổng các tích $x(m)h(n-m)$ không âm, nên tăng dần khi phần chồng lấn của hai dãy tăng, đạt cực đại (quanh $23 \times 0{,}25 \approx 6$) khi chồng lấn đầy đủ $M = 23$ mẫu rồi giảm dần.
+    \item Việc cắt lại $N_y$ mẫu đầu là cần thiết vì $N = 128 > N_y = 72$, phần còn lại của kết quả FFT là các giá trị $\approx 0$ do zero-padding.
+    \item Chọn $N$ là lũy thừa của $2$ giúp dùng được FFT radix-2; chỉ cần $N \ge L + M - 1$ là kết quả đã đúng, còn việc chọn lũy thừa của $2$ nhằm tối ưu tốc độ (xem Exercise 8).
+\end{itemize}
