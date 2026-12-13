@@ -1,0 +1,28 @@
+\subsection{Exercise 1}
+Tính trực tiếp DFT của các tín hiệu sau:
+
+\begin{enumerate}
+    \item Tín hiệu $N = 2$ điểm: $x(n) = [20, 5]$, với $W_2 = e^{-j\pi} = -1$:
+    \[
+    X(k) = \sum_{n=0}^{1} x(n)(-1)^{kn} = 20 + 5(-1)^k, \quad k = 0, 1
+    \]
+    \[
+    \Rightarrow X(0) = 20 + 5 = 25, \qquad X(1) = 20 - 5 = 15 \;\Rightarrow\; X(k) = [25, 15]
+    \]
+
+    \item Tín hiệu $N = 4$ điểm: $x(n) = [3, 2, 5, 1]$, với $W_4 = e^{-j\pi/2} = -j$:
+    \[
+    X(k) = \sum_{n=0}^{3} x(n)(-j)^{kn} = 3 + 2(-j)^k + 5(-1)^k + (-j)^{3k}, \quad 0 \le k \le 3
+    \]
+    \[
+    \begin{cases}
+        k = 0: & X(0) = 3 + 2 + 5 + 1 = 11 \\
+        k = 1: & X(1) = 3 - 2j - 5 + j = -2 - j \\
+        k = 2: & X(2) = 3 - 2 + 5 - 1 = 5 \\
+        k = 3: & X(3) = 3 + 2j - 5 - j = -2 + j
+    \end{cases}
+    \]
+    \[
+    \Rightarrow X(k) = [11,\ -2 - j,\ 5,\ -2 + j]
+    \]
+\end{enumerate}

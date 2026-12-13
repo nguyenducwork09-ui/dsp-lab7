@@ -1,0 +1,52 @@
+\subsection{Exercise 5}
+Cho tín hiệu $N = 20$ điểm:
+\[
+x(n) = \sin\left(\frac{2\pi \cdot 2n}{N}\right) = \sin\left(\frac{\pi}{5}n\right), \quad 0 \le n \le 19
+\]
+
+\begin{enumerate}
+    \item Đồ thị phác thảo $x(n)$ trên đoạn $0 \le n \le 19$ (gồm đúng 2 chu kỳ, $N_0 = 10$ mẫu/chu kỳ):
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=Stealth, x=0.58cm, y=1.55cm]
+        \draw[->] (-0.6,0) -- (20.2,0) node[right] {$n$};
+        \draw[->] (0,-1.25) -- (0,1.35) node[above] {$x(n)$};
+        \draw (-0.12,1) -- (0.12,1) node[left=4pt, font=\scriptsize] {$1$};
+        \draw (-0.12,-1) -- (0.12,-1) node[left=4pt, font=\scriptsize] {$-1$};
+        \draw[dashed, gray!70, domain=0:19, samples=120] plot (\x, {sin(36*\x)});
+        \foreach \n in {0,...,19} {
+            \draw[thick, blue!75!black] (\n,0) -- (\n,{sin(36*\n)});
+            \fill[blue!75!black] (\n,{sin(36*\n)}) circle (1.8pt);
+        }
+        \node[below right=1pt, font=\scriptsize] at (0,0) {$0$};
+        \foreach \n in {1,2,3,4,5,10,11,12,13,14,15} {
+            \node[below=2.5pt, font=\scriptsize] at (\n,0) {$\n$};
+        }
+        \foreach \n in {6,7,8,9,16,17,18,19} {
+            \node[above=2.5pt, font=\scriptsize] at (\n,0) {$\n$};
+        }
+    \end{tikzpicture}
+    \caption{Tín hiệu rời rạc $x(n) = \sin(\frac{\pi}{5}n)$ với $0 \le n \le 19$}
+    \end{figure}
+
+    \item Tìm các hệ số DFT $X(k)$ với $0 \le k \le 19$:\\
+    Dùng công thức Euler với $W_N = e^{-j2\pi/N}$ ($N = 20$):
+    \[
+    x(n) = \frac{1}{2j}\left(e^{j\frac{2\pi}{N}2n} - e^{-j\frac{2\pi}{N}2n}\right) = \frac{1}{2j}\big(W_N^{-2n} - W_N^{2n}\big)
+    \]
+    Thay vào định nghĩa DFT $N$ điểm:
+    \[
+    X(k) = \sum_{n=0}^{N-1} x(n)W_N^{kn} = \frac{1}{2j}\sum_{n=0}^{N-1} W_N^{(k-2)n} - \frac{1}{2j}\sum_{n=0}^{N-1} W_N^{(k+2)n}
+    \]
+    Do $\sum_{n=0}^{N-1} W_N^{mn} = N$ khi $m \equiv 0 \pmod{N}$ và bằng $0$ khi $m \not\equiv 0 \pmod{N}$, xét $N = 20$ và $0 \le k \le 19$ ta có $k - 2 \equiv 0 \pmod{20} \Leftrightarrow k = 2$ và $k + 2 \equiv 0 \pmod{20} \Leftrightarrow k = 18$:
+    \[
+    X(k) = \frac{20}{2j}\delta(k-2) - \frac{20}{2j}\delta(k-18) = -10j\,\delta(k-2) + 10j\,\delta(k-18)
+    \]
+    \[
+    \Rightarrow X(k) = \begin{cases}
+        -10j, & k = 2 \\
+        10j, & k = 18 \\
+        0, & k \in \{0, 1, \dots, 19\} \setminus \{2, 18\}
+    \end{cases}
+    \]
+\end{enumerate}

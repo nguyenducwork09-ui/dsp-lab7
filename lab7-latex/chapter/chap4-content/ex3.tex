@@ -1,0 +1,14 @@
+\subsection{Exercise 3}
+Cho tín hiệu $N = 5$ điểm $x(n)$ có $X(k) = [5, 6, 1, 2, 9]$ ($0 \le k \le 4$) và $g(n) = W_5^{-2n}x(n)$ ($0 \le n \le 4$).
+
+Theo định nghĩa DFT (tính chất dịch tần số):
+\[
+G(k) = \sum_{n=0}^{4} W_5^{-2n}x(n)\,W_5^{kn} = \sum_{n=0}^{4} x(n)\,W_5^{(k-2)n} = X\big((k-2)_5\big), \quad 0 \le k \le 4
+\]
+Lần lượt thay $k = 0, 1, 2, 3, 4$:
+\[
+G(0) = X(3) = 2, \; G(1) = X(4) = 9, \; G(2) = X(0) = 5, \; G(3) = X(1) = 6, \; G(4) = X(2) = 1
+\]
+\[
+\Rightarrow G(k) = [2, 9, 5, 6, 1]
+\]

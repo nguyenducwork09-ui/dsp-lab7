@@ -1,0 +1,32 @@
+\section{Phương Pháp}
+
+\subsection{Biến đổi Fourier rời rạc (DFT và IDFT)}
+Với tín hiệu $x(n)$ chiều dài $N$ ($0 \le n \le N-1$) và $W_N = e^{-j2\pi/N}$:
+\[
+X(k) = \sum_{n=0}^{N-1} x(n)\,W_N^{kn}, \quad 0 \le k \le N-1; \qquad
+x(n) = \frac{1}{N}\sum_{k=0}^{N-1} X(k)\,W_N^{-kn}, \quad 0 \le n \le N-1
+\]
+Tính trực giao của $W_N$:
+\[
+\sum_{n=0}^{N-1} W_N^{mn} = \begin{cases} N, & m \equiv 0 \pmod{N} \\ 0, & m \not\equiv 0 \pmod{N} \end{cases}
+\]
+
+\subsection{Các tính chất của DFT sử dụng}
+Với ký hiệu chỉ số modulo $(m)_N \equiv m \bmod N \in \{0, 1, \dots, N-1\}$:
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Miền thời gian ($0 \le n \le N-1$) & Miền tần số ($0 \le k \le N-1$) \\
+\hline
+$x(n)$ thực & $X(k) = X^*\big((-k)_N\big) = X^*(N-k),\ 1 \le k \le N-1$ \\
+$x\big((n-l)_N\big)$ & $W_N^{kl} X(k)$ \\
+$W_N^{-ln} x(n)$ & $X\big((k-l)_N\big)$ \\
+$g(n) \circledast_N h(n)$ & $G(k)H(k)$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Tích chập vòng}
+\[
+y(n) = g(n) \circledast_N h(n) = \sum_{m=0}^{N-1} g(m)\,h\big((n-m)_N\big) = \sum_{m=0}^{N-1} h(m)\,g\big((n-m)_N\big), \quad 0 \le n \le N-1
+\]
